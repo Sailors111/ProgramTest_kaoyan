@@ -1,24 +1,30 @@
 CXX      := g++
 CXXFLAGS := -g -Wall -std=c++17
 
-TARGET   := main
+BUILD_DIR := ../build
+TARGET   := $(BUILD_DIR)/main
 SRC      := main.cpp
 
-all: $(TARGET)
+.PHONY: all build run test clean
+all: build
 
-# 编译：main.cpp 改了才会重新编译
-$(TARGET): $(SRC)
-	$(CXX) $(CXXFLAGS) $< -o $@
+build: $(TARGET)
+
+$(BUILD_DIR):
+	mkdir -p $@
+
+$(TARGET): $(SRC) Makefile | $(BUILD_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP $< $(LDFLAGS) -o $@ $(LDLIBS)
+
+-include $(BUILD_DIR)/main.d
 
 # 编译并运行
 run: $(TARGET)
-	./$(TARGET)
+	$(TARGET)
 
 # 用 input.txt 作为输入运行
 test: $(TARGET)
-	./$(TARGET) < input.txt
+	$(TARGET) < input.txt
 
 clean:
-	rm -f $(TARGET)
-
-.PHONY: all run test clean
+	$(RM) -r $(BUILD_DIR)

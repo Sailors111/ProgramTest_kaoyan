@@ -30,6 +30,8 @@
 
 ## 运行一道题
 
+日常练习的入口是`main/main.cpp`。在仓库根目录或`main/`中执行`make build`，可执行文件会生成在仓库的`build/main`。执行`make run`可编译并运行，`make test`会读取`main/input.txt`作为输入，`make clean`清理构建目录。
+
 题解按函数组织，函数上方的注释标有院校、题号和题名。以第5.2节的哈尔滨工业大学T161「最大公约数」为例，在仓库根目录新建`run_one.cpp`，从`main()`调用对应的题解函数。
 
 ```cpp
@@ -43,8 +45,9 @@ int main() {
 在同一目录编译，用12和18作为输入。
 
 ```sh
-g++ -std=c++17 run_one.cpp chapter05/test_5_2.cpp -o run_one
-printf '12 18\n' | ./run_one
+mkdir -p build
+g++ -std=c++17 run_one.cpp chapter05/test_5_2.cpp -o build/run_one
+printf '12 18\n' | ./build/run_one
 ```
 
 输出为`6`。要练习同一小节的另一道题，只需替换入口文件中声明和调用的函数名。若题解位于其他`.cpp`文件，同时调整编译命令中的源码路径。
