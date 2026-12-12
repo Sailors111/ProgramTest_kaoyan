@@ -28,21 +28,35 @@
 
 两份PDF复习资料分别是[复试机试笔记](复试机试笔记.pdf)和[计算机考研机试指南](计算机考研机试指南.pdf)。
 
-## 运行一道题
+## 编译与运行
 
-本地练习的入口是仓库根目录的`main.cpp`。在根目录执行`make build`编译，可执行文件生成在`build/main`。执行`make run`可编译并运行，`make test`会读取根目录的`input.txt`作为输入，`make clean`清理构建目录。
+在仓库根目录执行以下命令。默认情况下，[Makefile](Makefile)只编译[main.cpp](main.cpp)，不会自动编译或运行各章节和`test/`下的题解。
 
-题解按函数组织，函数上方的注释标有院校、题号和题名。以第5.2节的哈尔滨工业大学T161「最大公约数」为例，在`main.cpp`中包含题解所在的`.cpp`文件，再从`main()`调用对应的题解函数。
+| 命令           | 说明                                                              |
+| -------------- | ----------------------------------------------------------------- |
+| `make build` | 编译`main.cpp`，生成可执行文件`build/main`                    |
+| `make run`   | 按需编译并运行，数据从终端输入                                    |
+| `make test`  | 按需编译并运行，从仓库根目录的`input.txt`读取数据（需自行创建） |
+| `make clean` | 删除`build/`目录及其中的编译产物                                |
+
+### 测试单道题目
+
+以[最大公约数](chapter05/test_5_2.cpp)为例，`main.cpp`写法如下：
 
 ```cpp
-#include "chapter05/test_5_2.cpp"
+#include <iostream>
+#include "chapter05/test_5_2.hpp"
+using namespace std;
+
+void HaGongDa_161() {
+    int a, b;
+    while (cin >> a >> b) {
+        cout << gcd(a, b) << endl;
+    }
+}
 
 int main() {
     HaGongDa_161();
     return 0;
 }
 ```
-
-在根目录新建`input.txt`，写入`12 18`，然后执行`make test`，输出为`6`。也可以执行`make run`，直接在终端输入数据。
-
-要练习另一道题，替换`#include`的文件路径和调用的函数名即可。每次只包含一个题解文件，因为不同文件中有同名函数，同时包含会编译报错。修改题解或头文件后，再次执行`make`会自动重新编译。
