@@ -30,24 +30,19 @@
 
 ## 运行一道题
 
-日常练习的入口是`main/main.cpp`。在仓库根目录或`main/`中执行`make build`，可执行文件会生成在仓库的`build/main`。执行`make run`可编译并运行，`make test`会读取`main/input.txt`作为输入，`make clean`清理构建目录。
+本地练习的入口是仓库根目录的`main.cpp`。在根目录执行`make build`编译，可执行文件生成在`build/main`。执行`make run`可编译并运行，`make test`会读取根目录的`input.txt`作为输入，`make clean`清理构建目录。
 
-题解按函数组织，函数上方的注释标有院校、题号和题名。以第5.2节的哈尔滨工业大学T161「最大公约数」为例，在仓库根目录新建`run_one.cpp`，从`main()`调用对应的题解函数。
+题解按函数组织，函数上方的注释标有院校、题号和题名。以第5.2节的哈尔滨工业大学T161「最大公约数」为例，在`main.cpp`中包含题解所在的`.cpp`文件，再从`main()`调用对应的题解函数。
 
 ```cpp
-void HaGongDa_161();
+#include "chapter05/test_5_2.cpp"
 
 int main() {
     HaGongDa_161();
+    return 0;
 }
 ```
 
-在同一目录编译，用12和18作为输入。
+在根目录新建`input.txt`，写入`12 18`，然后执行`make test`，输出为`6`。也可以执行`make run`，直接在终端输入数据。
 
-```sh
-mkdir -p build
-g++ -std=c++17 run_one.cpp chapter05/test_5_2.cpp -o build/run_one
-printf '12 18\n' | ./build/run_one
-```
-
-输出为`6`。要练习同一小节的另一道题，只需替换入口文件中声明和调用的函数名。若题解位于其他`.cpp`文件，同时调整编译命令中的源码路径。
+要练习另一道题，替换`#include`的文件路径和调用的函数名即可。每次只包含一个题解文件，因为不同文件中有同名函数，同时包含会编译报错。修改题解或头文件后，再次执行`make`会自动重新编译。
